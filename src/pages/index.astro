@@ -2,7 +2,9 @@
 import { Font, Image } from 'astro:assets';
 import checklist from '../assets/screens/checklist.png';
 import notes from '../assets/screens/notes.png';
-import shoppingList from '../assets/screens/shopping-list.png';
+import ember from '../assets/screens/ember.png';
+import building from '../assets/screens/building.png';
+import finished from '../assets/screens/finished.png';
 import '../styles/global.css';
 import Said from '../components/Said.astro';
 import AppIcon from '../components/AppIcon.astro';
@@ -27,9 +29,14 @@ const exampleRun = [
 ];
 
 const apps = [
-  { src: shoppingList, caption: 'Shopping list', alt: 'A generated shopping list with bread to get and milk ticked off in the basket' },
+  { src: ember, caption: 'Ember', alt: 'Ember, a generated focus timer: a glowing ring around 25:00, a choice of 15, 25 or 50 minutes, and a bar for each day of the week' },
   { src: checklist, caption: 'Checklist', alt: 'A generated checklist with seven items, two of them ticked off' },
   { src: notes, caption: 'Notes', alt: 'A generated notes app with title search and four saved notes' },
+];
+
+const builderScreens = [
+  { src: building, caption: 'Building on the phone', alt: 'The chat while the phone builds the focus timer: the request, the steps so far, and a moving bar' },
+  { src: finished, caption: 'Installed and explained', alt: 'The finished chat: what the app does, what the AI could not check, and buttons to keep the app or open it' },
 ];
 
 const staysOnPhone = ['Source files', 'The compiler', 'Builds', 'Signing keys', 'The finished apps'];
@@ -104,7 +111,7 @@ const requirements = [
 
         <figure class="self-center">
           <figcaption class="text-sm text-dim">An example of one build</figcaption>
-          <p class="said mt-5 text-base!">A water tracker</p>
+          <p class="said mt-5 text-base!">A focus timer</p>
           <ol class="mt-7 flex flex-col gap-4 font-mono text-[0.9375rem] leading-snug">
             {
               exampleRun.map((step) => (
@@ -136,6 +143,54 @@ const requirements = [
       </nav>
 
       <div class="flex flex-col gap-28 pb-24 sm:gap-40 sm:pb-32">
+        <section id="demo" aria-labelledby="demo-title" class="deferred-section scroll-mt-8">
+          <Said id="demo">Show me one</Said>
+          <div class="mt-10 grid gap-x-16 gap-y-14 lg:grid-cols-[300px_minmax(0,1fr)]">
+            <figure>
+              <video
+                src={`${base}demo.mp4`}
+                poster={`${base}demo-poster.jpg`}
+                controls
+                muted
+                playsinline
+                preload="none"
+                width="720"
+                height="1540"
+                aria-label="One message asks for a focus timer. The AI writes it, the phone builds it, Android asks before it installs, the AI tries the app and improves it, and the finished app, Ember, opens."
+                class="screen h-auto w-[min(78vw,300px)]"
+              ></video>
+              <figcaption class="mt-4 max-w-[34ch] text-dim">
+                Recorded on a real phone. The label at the top shows when it is sped up.
+              </figcaption>
+            </figure>
+            <div class="min-w-0">
+              <p class="answer mt-0!">One message, one app.</p>
+              <p class="mt-7 max-w-[48ch] text-lg leading-relaxed">
+                Ember is a focus timer, made from the one message in the video. It took about four minutes, with two
+                builds on the phone. Android asked before each install.
+              </p>
+              <ul class="mt-10 grid max-w-[27rem] grid-cols-2 gap-3 sm:gap-6">
+                {
+                  builderScreens.map((screen) => (
+                    <li>
+                      <figure>
+                        <Image
+                          src={screen.src}
+                          alt={screen.alt}
+                          widths={[180, 270, 360, 540]}
+                          sizes="(min-width: 640px) 204px, 44vw"
+                          class="screen aspect-[1080/2185] w-full object-cover"
+                        />
+                        <figcaption class="mt-4 font-mono text-sm">{screen.caption}</figcaption>
+                      </figure>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section id="screens" aria-labelledby="screens-title" class="deferred-section scroll-mt-8">
           <Said id="screens">What does it make?</Said>
           <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.1fr]">
