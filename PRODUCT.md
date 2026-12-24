@@ -33,8 +33,8 @@ Only the model runs in the cloud. Source files, the compiler, builds and the fin
 ## Capabilities and Constraints
 
 - Requirements: Android 12 or newer on a 64-bit ARM phone; an API key for OpenRouter or any OpenAI-compatible service.
-- Requests are paid by the user, per request, with no spending limit set by the app. Messages, the project's source files and attached pictures are sent to that service and the chosen model.
-- Web search, app icons and pictures, attached pictures, cost totals and the spending limit need OpenRouter.
+- Requests are paid by the user, per request, with no spending limit set by the app. Messages, the project's source files, attached pictures and pictures of the finished app are sent to that service and the chosen model.
+- Web search, app icons and pictures, cost totals and the spending limit need OpenRouter.
 - Status: alpha. Do not show test counts or name the test phone.
 - License: Apache-2.0; third-party files keep their own licenses.
 - The product name and release URL may still change; they live in one config file in this repo.
