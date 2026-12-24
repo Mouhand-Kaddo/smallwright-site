@@ -25,7 +25,7 @@ Only the model runs in the cloud. Source files, the compiler, builds and the fin
 ## Operating Context
 
 - Two apps: the Builder (holds projects, the model key and the chat) and the Worker (compiles with ECJ, D8 and AAPT2, has its own Android user and no Internet permission, accepts only the Builder signed with the same key).
-- The Builder asks before new apps, plans, edits in steps until the model is done, and can run in the background. It can make app icons and pictures, look things up, read crash reports, look at the running app, and undo its last change.
+- The model decides when to ask, plan, edit and build, works in steps until it is done, and can run in the background. It can make app icons and pictures, look things up, read crash reports, look at the running app, and undo its last change.
 - Each project gets its own signing key. Installing goes through Android's own confirmation screen. Generated code never runs inside the Builder.
 - On first start the Builder shows Google's Android SDK terms and, once accepted, downloads Google's Android platform files to the phone.
 - Install: download both APKs from the latest release, worker first, then builder, both from the same release.
@@ -49,7 +49,7 @@ Only the model runs in the cloud. Source files, the compiler, builds and the fin
 ## Evidence on Hand
 
 - The app README and docs/STATUS.md in `~/Work/phone-local-builder`.
-- Real screenshots of the current Builder and of generated apps are still to be taken on the test phone. No screenshots of the renamed app exist yet. No mockups, invented UI, stock images, testimonials, user counts or benchmarks may be fabricated.
+- Real screenshots of generated apps and a recording of one build with version 0.1.2 are on the site. Screens of the redesigned Builder are still to be taken on a phone. No mockups, invented UI, stock images, testimonials, user counts or benchmarks may be fabricated.
 
 ## Product Principles
 

@@ -1,32 +1,30 @@
 @import "tailwindcss";
 
+/* The app's own palette (Theme.kt in the app's repository). Each hue has one meaning. */
 @theme {
-  --color-body: #1a1b26;
-  --color-bezel: #24283b;
-  --color-well: #0f1017;
-  --color-key: #2c3048;
-  --color-print: #c0c6dd;
-  --color-print-dim: #8f97b5;
-  --color-lcd: #b9c4a7;
-  --color-lcd-ink: #1c2418;
-  --color-lcd-ghost: #5e6952;
-  --color-signal: #7aa2f7;
-  --color-signal-ink: #0d1530;
-  --color-label: #d9dce3;
-  --color-label-ink: #16171d;
+  --color-ground: #1a1b26;
+  --color-panel: #24283b;
+  --color-raised: #343b58;
+  --color-text: #c0caf5;
+  --color-dim: #8a93be;
+  --color-bright: #dfe5ff;
+  --color-prompt: #7aa2f7;
+  --color-done: #9ece6a;
+  --color-waiting: #e0af68;
 
-  --font-display: var(--font-doto);
+  --font-mono: var(--font-cascadia);
   --font-sans: var(--font-archivo);
-  --font-legend: var(--font-archivo-narrow);
 }
 
 @layer base {
   html {
-    background: var(--color-body);
-    color: var(--color-print);
+    background: var(--color-ground);
+    color: var(--color-text);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scrollbar-color: var(--color-key) var(--color-body);
+    /* The download bar stays over the end of the page. */
+    scroll-padding-bottom: 7rem;
+    scrollbar-color: var(--color-raised) var(--color-ground);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -36,128 +34,183 @@
   }
 
   ::selection {
-    background: var(--color-lcd);
-    color: var(--color-lcd-ink);
+    background: var(--color-prompt);
+    color: var(--color-ground);
   }
 
   p,
   li,
-  td {
+  dd {
     text-wrap: pretty;
   }
 
   a {
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.25em;
     text-decoration-thickness: 1px;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-lcd);
+    outline: 2px solid var(--color-bright);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 }
 
 @layer components {
   .deferred-section {
     content-visibility: auto;
-    contain-intrinsic-size: auto 1000px;
+    contain-intrinsic-size: auto 900px;
   }
 
-  .lcd {
-    background-color: var(--color-lcd);
-    background-image: radial-gradient(rgb(28 36 24 / 0.07) 1px, transparent 1.4px);
-    background-size: 5px 5px;
-    color: var(--color-lcd-ink);
-    box-shadow:
-      inset 0 6px 14px -6px rgb(0 0 0 / 0.55),
-      inset 0 -1px 0 rgb(255 255 255 / 0.25),
-      0 18px 40px -20px rgb(0 0 0 / 0.9);
+  .said {
+    margin-left: auto;
+    width: fit-content;
+    max-width: min(100%, 26ch);
+    border-radius: 14px 14px 4px 14px;
+    background: var(--color-panel);
+    padding: 0.7rem 1.1rem;
+    color: var(--color-bright);
+    font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+    line-height: 1.4;
+    text-wrap: balance;
   }
 
-  .lcd ::selection {
-    background: var(--color-lcd-ink);
-    color: var(--color-lcd);
+  .answer {
+    margin-top: 2.5rem;
+    max-width: 24ch;
+    color: var(--color-bright);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: clamp(1.625rem, 4.4vw, 2.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
-  .well {
-    background: var(--color-well);
-    box-shadow:
-      inset 0 2px 6px rgb(0 0 0 / 0.6),
-      0 1px 0 rgb(255 255 255 / 0.05);
+  .dot {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
   }
 
-  .keycap {
+  .cursor {
+    display: inline-block;
+    width: 0.56em;
+    height: 1.05em;
+    background: var(--color-prompt);
+    vertical-align: -0.17em;
+  }
+
+  /* The build bar of the app: one block after another, then full. */
+  .blocks {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 3px;
+    height: 0.625rem;
+  }
+
+  .blocks > i {
+    background: var(--color-done);
+  }
+
+  .ask {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 0.75rem;
-    text-align: center;
-    text-wrap: balance;
-    background: var(--color-key);
-    color: var(--color-print);
-    font-family: var(--font-legend);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    gap: 0.75rem;
+    min-height: 3rem;
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    line-height: 1.4;
     text-decoration: none;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.1),
-      inset 0 -5px 0 rgb(0 0 0 / 0.35),
-      0 8px 16px -6px rgb(0 0 0 / 0.7);
-    transition:
-      transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 160ms ease-out;
+    transition: background-color 160ms ease-out;
   }
 
-  .keycap:hover {
-    background: color-mix(in oklab, var(--color-key), white 7%);
+  .ask::before {
+    content: ">" / "";
+    color: var(--color-dim);
+    font-weight: 600;
   }
 
-  .keycap:active {
-    transform: translateY(3px);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.08),
-      inset 0 -2px 0 rgb(0 0 0 / 0.35),
-      0 3px 6px -3px rgb(0 0 0 / 0.7);
+  .ask:hover,
+  .ask:active {
+    background: var(--color-panel);
+    color: var(--color-bright);
   }
 
-  .keycap-signal {
-    background: var(--color-signal);
-    color: var(--color-signal-ink);
+  .ask:hover::before {
+    color: var(--color-prompt);
   }
 
-  .keycap-signal:hover {
-    background: color-mix(in oklab, var(--color-signal), white 12%);
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 14px;
+    background: var(--color-panel);
+    padding: 0.5rem 0.5rem 0.5rem 1.1rem;
+    color: var(--color-dim);
+    font-family: var(--font-mono);
+    text-decoration: none;
+    box-shadow: 0 14px 30px -10px rgb(10 11 18 / 0.85);
   }
 
-  .run-line {
-    color: var(--color-lcd-ink);
+  .bar-key {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    border-radius: 10px;
+    background: var(--color-prompt);
+    padding: 0 1.25rem;
+    color: var(--color-ground);
+    font-weight: 600;
+    transition: background-color 160ms ease-out;
+  }
+
+  .bar:hover .bar-key {
+    background: color-mix(in oklab, var(--color-prompt), white 18%);
+  }
+
+  .bar:active .bar-key {
+    background: color-mix(in oklab, var(--color-prompt), var(--color-ground) 14%);
+  }
+
+  .bar:focus-visible {
+    border-radius: 14px;
+  }
+
+  .screen {
+    border-radius: 20px;
+    box-shadow: 0 18px 36px -18px rgb(10 11 18 / 0.9);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .run-line {
-      animation: segment-on 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-delay: calc(var(--step) * 160ms + 150ms);
+    .blocks > i {
+      animation: block-on 1ms linear both;
+      animation-delay: calc(var(--block) * 95ms + 500ms);
+    }
+
+    .cursor {
+      animation: blink 1.06s steps(1, end) infinite;
     }
   }
 
-  @keyframes segment-on {
+  @keyframes block-on {
     from {
-      color: var(--color-lcd-ghost);
+      background: var(--color-raised);
     }
     to {
-      color: var(--color-lcd-ink);
+      background: var(--color-done);
     }
   }
 
-  .back-label {
-    background: var(--color-label);
-    color: var(--color-label-ink);
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / 0.4) inset,
-      0 10px 24px -10px rgb(0 0 0 / 0.8);
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
   }
 }
