@@ -9,33 +9,25 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // The app's own two typefaces, cut to Latin. Licences are beside the files.
   fonts: [
     {
-      name: 'Doto',
-      cssVariable: '--font-doto',
-      provider: fontProviders.google(),
-      weights: [700, 900],
-      styles: ['normal'],
-      subsets: ['latin'],
+      name: 'Cascadia Mono',
+      cssVariable: '--font-cascadia',
+      provider: fontProviders.local(),
       fallbacks: ['monospace'],
+      options: {
+        variants: [{ src: ['./src/assets/fonts/cascadia-mono.woff2'], weight: '200 700', style: 'normal' }],
+      },
     },
     {
       name: 'Archivo',
       cssVariable: '--font-archivo',
-      provider: fontProviders.google(),
-      weights: [400, 600, 800],
-      styles: ['normal'],
-      subsets: ['latin'],
+      provider: fontProviders.local(),
       fallbacks: ['sans-serif'],
-    },
-    {
-      name: 'Archivo Narrow',
-      cssVariable: '--font-archivo-narrow',
-      provider: fontProviders.google(),
-      weights: [600, 700],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['sans-serif'],
+      options: {
+        variants: [{ src: ['./src/assets/fonts/archivo.woff2'], weight: '400 700', style: 'normal' }],
+      },
     },
   ],
 });

@@ -1,0 +1,10 @@
+---
+/** A visitor's question as their own message, which heads the section that answers it. */
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<h2 id={`${id}-title`} class="said"><slot /></h2>
