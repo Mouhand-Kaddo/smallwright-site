@@ -2,6 +2,7 @@
 import { Font, Image } from 'astro:assets';
 import checklist from '../assets/screens/checklist.png';
 import notes from '../assets/screens/notes.png';
+import shoppingList from '../assets/screens/shopping-list.png';
 import '../styles/global.css';
 import Said from '../components/Said.astro';
 import AppIcon from '../components/AppIcon.astro';
@@ -26,6 +27,7 @@ const exampleRun = [
 ];
 
 const apps = [
+  { src: shoppingList, caption: 'Shopping list', alt: 'A generated shopping list with bread to get and milk ticked off in the basket' },
   { src: checklist, caption: 'Checklist', alt: 'A generated checklist with seven items, two of them ticked off' },
   { src: notes, caption: 'Notes', alt: 'A generated notes app with title search and four saved notes' },
 ];
@@ -140,11 +142,11 @@ const requirements = [
             <div>
               <p class="answer">Ordinary Android apps.</p>
               <p class="mt-7 max-w-[44ch] text-lg leading-relaxed">
-                Native Java and XML, installed on the phone like any other app. These two were built on a phone, from
+                Native Java and XML, installed on the phone like any other app. These three were built on a phone, from
                 a chat.
               </p>
             </div>
-            <ul class="grid max-w-[34rem] grid-cols-2 gap-4 sm:gap-8 lg:mt-10">
+            <ul class="grid max-w-[38rem] grid-cols-3 gap-3 sm:gap-6 lg:mt-10">
               {
                 apps.map((app) => (
                   <li>
@@ -152,9 +154,9 @@ const requirements = [
                       <Image
                         src={app.src}
                         alt={app.alt}
-                        widths={[180, 270, 360, 540, 720]}
-                        sizes="(min-width: 640px) 256px, 44vw"
-                        class="screen h-auto w-full"
+                        widths={[135, 270, 360, 540]}
+                        sizes="(min-width: 640px) 187px, 29vw"
+                        class="screen aspect-[1080/2185] w-full object-cover"
                       />
                       <figcaption class="mt-4 font-mono text-sm">{app.caption}</figcaption>
                     </figure>
