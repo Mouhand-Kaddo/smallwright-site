@@ -41,7 +41,7 @@ rounded:
   row: "8px"
   key: "10px"
   panel: "14px"
-  screen: "20px"
+  screen: "clamp(12px, 3vw, 20px)"
 ---
 
 # Design System: Smallwright
@@ -90,7 +90,7 @@ questions and the download bar.
 - **Example build**: the steps of a run, each with its dot. The bar of 18 blocks fills once, block by block, on load.
 - **Download bar** (`.bar`): the app's message box with Download in place of Send. The whole bar is one link. It stays at the bottom of the window and comes to rest above the footer.
 - **Question links** (`.ask`): a `>` and the question, on a panel under the pointer.
-- **Screens**: real phone screenshots and recordings only, with 20px corners.
+- **Screens**: real phone screenshots and recordings only, with corners of 12px on a phone to 20px on wide screens.
 
 ## Motion
 
