@@ -1,6 +1,5 @@
 ---
 import { Font, Image } from 'astro:assets';
-import waterTracker from '../assets/screens/water-tracker.png';
 import checklist from '../assets/screens/checklist.png';
 import notes from '../assets/screens/notes.png';
 import '../styles/global.css';
@@ -27,7 +26,6 @@ const exampleRun = [
 ];
 
 const apps = [
-  { src: waterTracker, caption: 'Water tracker', alt: 'A generated water tracker with a progress ring at 71 percent: 1250 ml of a 1750 ml goal, and a list of the last seven days' },
   { src: checklist, caption: 'Checklist', alt: 'A generated checklist with seven items, two of them ticked off' },
   { src: notes, caption: 'Notes', alt: 'A generated notes app with title search and four saved notes' },
 ];
@@ -137,53 +135,33 @@ const requirements = [
 
       <div class="flex flex-col gap-28 pb-24 sm:gap-40 sm:pb-32">
         <section id="screens" aria-labelledby="screens-title" class="deferred-section scroll-mt-8">
-          <Said id="screens">Show me one</Said>
-          <div class="mt-10 grid gap-x-16 gap-y-14 lg:grid-cols-[300px_minmax(0,1fr)]">
-            <figure>
-              <video
-                src={`${base}demo.mp4`}
-                poster={`${base}demo-poster.jpg`}
-                controls
-                muted
-                playsinline
-                preload="none"
-                width="720"
-                height="1546"
-                aria-label="Asking the Builder for a water tracker: it asks a few questions, plans, compiles on the phone, Android installs the app and it opens"
-                class="screen h-auto w-[min(72vw,300px)] ring-1 ring-panel"
-              ></video>
-              <figcaption class="mt-4 max-w-[34ch] text-dim">
-                One build on a real phone, sped up. Recorded with version 0.1.2.
-              </figcaption>
-            </figure>
-            <div class="min-w-0">
-              <h3 class="font-mono text-lg font-semibold text-bright">Apps it built on the phone</h3>
-              <div
-                role="region"
-                tabindex="0"
-                aria-label="Apps it built on the phone"
-                class="-mx-5 mt-6 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 pb-10 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0"
-              >
-                <ul class="flex w-max gap-4 lg:grid lg:w-auto lg:grid-cols-3 lg:gap-6">
-                  {
-                    apps.map((app) => (
-                      <li class="w-[min(58vw,220px)] shrink-0 snap-start lg:w-auto">
-                        <figure>
-                          <Image
-                            src={app.src}
-                            alt={app.alt}
-                            widths={[220, 330, 440, 660]}
-                            sizes="(min-width: 1024px) 220px, 58vw"
-                            class="screen h-auto w-full"
-                          />
-                          <figcaption class="mt-4 font-mono text-sm">{app.caption}</figcaption>
-                        </figure>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </div>
+          <Said id="screens">What does it make?</Said>
+          <div class="grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.1fr]">
+            <div>
+              <p class="answer">Ordinary Android apps.</p>
+              <p class="mt-7 max-w-[44ch] text-lg leading-relaxed">
+                Native Java and XML, installed on the phone like any other app. These two were built on a phone, from
+                a chat.
+              </p>
             </div>
+            <ul class="grid max-w-[34rem] grid-cols-2 gap-4 sm:gap-8 lg:mt-10">
+              {
+                apps.map((app) => (
+                  <li>
+                    <figure>
+                      <Image
+                        src={app.src}
+                        alt={app.alt}
+                        widths={[180, 270, 360, 540, 720]}
+                        sizes="(min-width: 640px) 256px, 44vw"
+                        class="screen h-auto w-full"
+                      />
+                      <figcaption class="mt-4 font-mono text-sm">{app.caption}</figcaption>
+                    </figure>
+                  </li>
+                ))
+              }
+            </ul>
           </div>
         </section>
 

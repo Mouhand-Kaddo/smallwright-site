@@ -31,4 +31,4 @@ SIGNATURE: the download bar, built like the app's message box, stays in reach fo
 
 ## Unresolved
 
-The Builder's own screens are left out until they are taken from a phone with the new look. The recording shows version 0.1.2 and is labelled so; record it again with the new look.
+The Builder's own screens, a recording of one build and a water tracker are left out until they are taken from a phone with the new look (owner, 2026-12-24: the old water tracker did not look good and the old recording showed the old flow).

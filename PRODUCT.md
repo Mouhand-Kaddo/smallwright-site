@@ -49,7 +49,7 @@ Only the model runs in the cloud. Source files, the compiler, builds and the fin
 ## Evidence on Hand
 
 - The app README and docs/STATUS.md in `~/Work/phone-local-builder`.
-- Real screenshots of generated apps and a recording of one build with version 0.1.2 are on the site. Screens of the redesigned Builder are still to be taken on a phone. No mockups, invented UI, stock images, testimonials, user counts or benchmarks may be fabricated.
+- Real screenshots of two generated apps are on the site. Screens of the redesigned Builder, a recording of one build and more generated apps are still to be taken on a phone. No mockups, invented UI, stock images, testimonials, user counts or benchmarks may be fabricated.
 
 ## Product Principles
 
