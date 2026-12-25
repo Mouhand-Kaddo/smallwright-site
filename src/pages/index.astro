@@ -12,7 +12,26 @@ import { site } from '../site';
 
 const base = import.meta.env.BASE_URL;
 const description =
-  `${site.name} is an Android app that builds Android apps on the phone. A cloud model writes plain Java and XML; the phone compiles, signs and installs it.`;
+  `Make Android apps with AI, without a computer. Describe an app in a chat; an AI model writes it, and your phone compiles, signs and installs it.`;
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: site.name, url: `${site.url}/` },
+    {
+      '@type': 'SoftwareApplication',
+      name: site.name,
+      description,
+      url: `${site.url}/`,
+      image: `${site.url}/og.png`,
+      downloadUrl: site.releaseUrl,
+      sameAs: site.sourceUrl,
+      license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Android 12 or newer',
+    },
+  ],
+});
 
 const questions = [
   { id: 'sent', text: 'What leaves my phone?' },
@@ -69,7 +88,7 @@ const requirements = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1a1b26" />
-    <title>{site.name}: build Android apps on your phone</title>
+    <title>{site.name}: build Android apps on your phone with AI</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={`${site.url}/`} />
     <meta property="og:type" content="website" />
@@ -81,6 +100,7 @@ const requirements = [
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name}: Build Android apps on your phone, beside an example of one build`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={structuredData} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <Font cssVariable="--font-cascadia" preload />
     <Font cssVariable="--font-archivo" preload />
@@ -101,8 +121,8 @@ const requirements = [
             Build Android apps on your phone.
           </h1>
           <p class="mt-7 max-w-[44ch] text-lg leading-relaxed sm:text-xl sm:leading-relaxed">
-            Describe an app in a chat. A cloud model writes plain Java and XML. Your phone compiles, signs and
-            installs it.
+            Describe an app in a chat. An AI model in the cloud writes plain Java and XML. Your phone compiles,
+            signs and installs it. No computer needed.
           </p>
           <p class="mt-5 flex items-center gap-2.5 font-mono text-sm text-waiting">
             <span class="dot" aria-hidden="true"></span>Alpha
